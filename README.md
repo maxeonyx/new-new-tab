@@ -10,28 +10,17 @@ The UI is a header bar with tab navigation over a full-bleed background image, w
 
 There's also a multi-profile system — if you have multiple JSON files in the gist, you pick which profile to use on first load.
 
-## Building
-
-Requires Node.js and Yarn.
-
-```
-yarn install
-yarn build
-```
-
-The built extension ends up in `dist/`.
-
 ## Installing
 
-After building, load the `dist/` directory as a temporary extension:
+There is nothing to build: `extension/` is the extension. Load it as a temporary extension:
 
-- **Firefox:** Go to `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on" → select any file in `dist/`
-- **Chrome:** Go to `chrome://extensions` → enable Developer Mode → "Load unpacked" → select the `dist/` directory
+- **Firefox:** Go to `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on" → select any file in `extension/`
+- **Chrome:** Go to `chrome://extensions` → enable Developer Mode → "Load unpacked" → select the `extension/` directory
 
 ## Development
 
 ```
-yarn serve
+python3 -m http.server --directory extension
 ```
 
-Runs the page with hot-reload at `localhost:8080`. Useful for iterating on the layout, but the extension manifest features (new-tab override, search provider) only work when loaded as an actual extension.
+Serves the page at `localhost:8000`. Useful for iterating on the layout, but the extension manifest features (new-tab override, search provider) only work when loaded as an actual extension.
